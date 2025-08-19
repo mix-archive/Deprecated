@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Deprecated Site</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <style>
+      .loginForm {
+        min-width: 500px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <a class="navbar-brand" href="#">Deprecated</a>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item active">
+            <a class="nav-link" href="/feedback"
+              >Feedback<span class="sr-only">(current)</span></a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <div class="container">
+      <div class="row">
+        <form class="loginForm" method="post">
+          {% if query.msg !== undefined %}
+          <div
+            class="alert alert-{{ 'danger' if query.type === undefined else query.type }}"
+          >
+            {{ query.msg }}
+          </div>
+          {% endif %}
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              class="form-control input-lg"
+              type="text"
+              name="username"
+              placeholder="username"
+            />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              class="form-control input-lg"
+              type="password"
+              name="password"
+              placeholder="password"
+            />
+          </div>
+          <div class="form-group">
+            <div class="btn-group" style="width: 100%">
+              <input
+                type="submit"
+                name="login"
+                class="btn btn-success"
+                value="Login"
+              />
+              <input
+                type="submit"
+                name="register"
+                class="btn btn-primary"
+                value="Register"
+              />
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+  <script src="/js/jquery-3.4.1.slim.min.js"></script>
+  <script src="/js/popper.min.js"></script>
+  <script src="/js/bootstrap.min.js"></script>
+</html>
